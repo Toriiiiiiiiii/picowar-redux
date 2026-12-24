@@ -9,6 +9,11 @@
    * [Forward Operating Base](#forward-operating-base)
 4. [Construction](#construction)
 5. [Defensive Structures](#defensive-structures)
+6. [Resources](#resources)
+   * [Supply](#supply)
+   * [Reserve Manpower](#reserve-manpower)
+   * [Army Size](#army-size)
+   * [Morale](#morale)
 
 
 ## Introduction
@@ -80,3 +85,42 @@ In order to protect bases and captured land, defensive structures are essential.
 | Sandbag Bunker | 200 | Bunker that provides good cover from small arms and decent cover against explosions.
 | Concrete Bunker | 1000 | Bunker that provides excellent cover from small arms and explosions.
 | Guard Tower | 500 | Tower that provides excellent view and high-ground for a single squad, but is easily destroyed.
+
+## Resources
+
+In order to succeed in battle, good resource management is essential. Picowar has four key resources that need to be managed:
+
+* Supply
+* Reserve Manpower
+* Army Size
+* Morale
+
+### Supply
+
+**Supply** is the basic resource that has the most impact on a player's effectiveness in battle. It is the basic currency of the game - supply is needed to build and repair structures, construct vehicles, as well as recruit and maintain troops. Supply is generated at a constant rate from the MOB, until it reaches maximum capacity. To increase the maximum capacity of supply at the MOB or a FOB, supply depots can be built.
+
+Supply is transported from the MOB to all of a player's FOBs through the use of supply lines, which are created automatically when a FOB is built. Additional supply lines can be created by the player by building Supply Trucks at a vehicle depot, which can be assigned to transport supply from one location to another (eg between FOBs). Supply Trucks are completely defenseless, so the player needs to consider defenses for all their supply lines.
+
+If a supply truck is destroyed, all of the supply it carries is lost. This makes it possible for complete disruption of the supply chain, which can cripple an entire army's strength.
+
+### Reserve Manpower
+
+Each army has a total manpower budget. Only so many men can be sent into the fight - if reserve manpower is depleted then no new units can be trained, and no new vehicles can be constructed. This makes hospitals necessary - it is preferable to save wounded men and send them back to the front than it is to recruit new units and waste manpower. This also forces the player to avoid risky assaults where a lot of men may be lost, and forces them to play with better strategy to avoid mass-casualty events.
+
+### Army Size
+
+The player can only have a certain number of men on the field at any given time. The player must take care to ensure their army is well-balanced, and that they make good use of the limited number of squads they can have. Over time, as the player accumulates supply, they can construct Living Quarters at the MOB to increase the Army Size cap, but there is only a limited amount of space at the MOB to do so. The player is therefore forced to plan out their forces ahead of time, instead of spamming out hundreds of basic infantry units for human wave assaults.
+
+### Morale
+
+In Picowar, Morale is not just a bar that triggers a lose-state when it reaches zero. Instead, each deployed unit has its own morale meter that impacts their performance in battle. If a unit's morale reaches zero, they will surrender to the enemy at the first chance they get, desert their post, or (in particularly extreme cases), mutinate and turn hostile. It is crucial to ensure that all units are rotated, and are not exposed to harsh conditions for prolonged periods of time. 
+
+Morale is affected by the following factors:
+
+* **Squad Losses** (High effect on morale): If a soldier falls within a squad, the squad's morale takes a large hit.
+* **Friendly Losses** (Low effect on morale): Soldiers falling accross the battlefield has a minor loss of morale for all squads.
+* **Supply** (Medium effect on morale): Better supplied units have a higher level of morale in general. If a unit cannot be resupplied, their morale will drop.
+* **Taking Fire** (Medium effect on morale): The longer a unit spends under fire, the lower their morale. It recovers over time while away from enemies.
+* **Enemy Losses** (Low effect on morale): Enemy soldiers falling has a small morale boost for all units.
+* **Map Control** (Medium effect on morale): Units get a morale boost when friendly forces control large portions of the battlefield. The opposite also applies.
+
