@@ -7,6 +7,8 @@
 3. [Bases](#bases)
    * [Main Operating Base](#main-operating-base)
    * [Forward Operating Base](#forward-operating-base)
+4. [Construction](#construction)
+5. [Defensive Structures](#defensive-structures)
 
 
 ## Introduction
@@ -52,3 +54,29 @@ A FOB is an essential piece of infrastructure on the battlefield. Their primary 
 * **Radio Tower**: Increases the range of friendly drones, so long as they can connect to the tower.
 
 Due to their importance, FOBs should be defended constantly by the player.
+
+## Construction
+
+Construction is an essential feature in picowar. Both the player and AI need to build defences and utilities in order to capture, and then hold, any amount of ground. Any unit can build, however specialised units and vehicles are more effective than the standard infantry squad. Each construction requires a certain amount of supply to build, and those supplies must be physically moved to the construction site before the structure can be built. For example, to build a field hospital at a front line FOB, supply must first be moved from the MOB along a supply line, and then be transported from the FOB to the construction site by another unit.
+
+In order to build a structure, the player must first open up the building UI by pressing `B` or the on-screen button. From there, they can select the structure from a list, which is futher broken down into three categories: MOB, FOB and defence. The player then clicks a point on the map, which will set down the construction site. The closest engineering squad or construction vehicle will then automatically transport the required supplies and construct the building.
+
+## Defensive Structures
+
+In order to protect bases and captured land, defensive structures are essential. These range from foxholes to trenches to large bunkers. Each one serves a purpose, and contribute to holding ground. Like all other structures, they require supplies to be built, and as such many should not be built while under fire.
+
+| Structure | Supply Requirement | Function
+|---|---|---
+| Foxhole | 0 | Small hole used to provide cover for a single squad.
+| Trench | 0 | Long ditch used to provide cover for a number of units.
+| Dugout | 0 | Small underground tunnel used to take cover from artillery, drones or mortars
+| MG Emplacement | 100 | Static machine gun that provides little cover, but a lot of firepower
+| EW Emplacement | 200 | Static radio jammer that disrupts enemy drones within a certain radius, but is very easily located and destroyed.
+| AA Emplacement | 1000 | Static anti-air emplacement that can be used to destroy enemy aircraft. Limited effectiveness against drones.
+| Razor wire | 50 (per 100m) | Line of razor wire that injures and slows any infantry that tries to cross it.
+| Czech Hedgehog | 25 | Cheap anti-tank obstacle used to prevent armoured vehicles.
+| AP Mine | 100 | Small cluster of AP mines used to stop infantry assaults.
+| AT Mine | 250 | Small cluster of AT miens used to stop armoured assaults.
+| Sandbag Bunker | 200 | Bunker that provides good cover from small arms and decent cover against explosions.
+| Concrete Bunker | 1000 | Bunker that provides excellent cover from small arms and explosions.
+| Guard Tower | 500 | Tower that provides excellent view and high-ground for a single squad, but is easily destroyed.
