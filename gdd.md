@@ -14,6 +14,16 @@
    * [Reserve Manpower](#reserve-manpower)
    * [Army Size](#army-size)
    * [Morale](#morale)
+7. [Infantry Units](#infantry-units)
+8. [Infantry Behaviour](#infantry-behaviour)
+   * [Squad Lead](#squad-lead)
+   * [Standard Infantry](#standard-infantry)
+   * [Machinegunner](#machine-gunner)
+   * [Drone Pilot](#drone-pilot)
+   * [Medic](#medic)
+9. [Vehicles](#vehicles)
+10. [Controlling Units](#controlling-units)
+11. [Enemy AI](#enemy-ai)
 
 
 ## Introduction
@@ -126,3 +136,70 @@ Morale is affected by the following factors:
 * **Enemy Losses** (Low effect on morale): Enemy soldiers falling has a small morale boost for all units.
 * **Map Control** (Medium effect on morale): Units get a morale boost when friendly forces control large portions of the battlefield. The opposite also applies.
 
+
+## Infantry Units
+
+Infantry forms the backbone of an army in Picowar. Vehicles cannot capture an objective or base - this job falls on the infantry. Each unit consists of a variety of soldier types:
+
+| Soldier Type | Weapons | Other Gear | Behaviour Profile
+|---|---|---|---
+| Squad Leader | Rifle, Grenades, Smoke Grenades | Radio | Squad Lead
+| Fire Team Leader | Rifle, Grenades, Smoke Grenades | Radio | Squad Lead
+| Rifleman | Rifle, Grenades, Smoke Grenades | N/A | Standard Infantry
+| Automatic Rifleman | LMG, Grenades | N/A | Machinegunner
+| Machine Gunner | HMG | N/A | Machinegunner
+| Grenadier | Rifle, Grenade Launcher, Grenades, Smoke Grenades | N/A | Standard Infantry
+| Drone Pilot | Rifle, Smoke Grenades | Drones | Drone Pilot
+| Combat Medic | Rifle, Smoke Grenades | Medical supplies | Medic
+| AT Gunner | Rifle, RPG, Smoke Grenades | N/A | Standard Infantry
+| Anti-Drone | Rifle, Shotgun, Smoke Grenades | EW Pack | Standard Infantry
+
+Each unit is split into two fireteams, and follows the Squad Leader. If the Squad Leader falls, the Alpha FTL takes over. If Alpha FTL is also down, Bravo FTL takes over. If SL and both FTL fall, the squad surrenders or retreats.
+
+| Unit Name | Fire Team Alpha | Fire Team Bravo
+|---|---|---
+| Rifle Squad | Fire Team Leader, Rifleman x2, Combat Medic, Automatic Rifleman | Fire Team Leader, Grenadier x2, AT Gunner
+| Machinegun Squad | Fire Team Leader, Rifleman, Combat Medic, Machine Gunner | N/A
+| Drone Squad | Fire Team Leader, Rifleman, Combat Medic, Drone Pilot | N/A
+| Anti-Drone Squad | Fire Team Leader, Rifleman, Combat Medic, Anti-Drone x2 | Fire Team Leader, Rifleman x3
+| Anti-Tank Squad | Fire Team Leader, Rifleman, Combat Medic, AT Gunner x2 | Fire Team Leader, Rifleman x3
+
+A squad is composed of either 5 or 10 soldiers, depending on the number of fire teams. Every squad has a Squad Leader.
+
+## Infantry Behaviour
+
+There are 5 different behaviour profiles that each soldier can be assigned. Each one behaves slightly differently. However, two soldiers with the same profile may act differently depending on their weapons and equiment. For example, a Grenadier and AT Gunner act differently despite both having the "Standard Infantry" behaviour profile.
+
+### Squad Lead
+
+A soldier with this behaviour profile is more autonomous than others. They can make certain decisions themselves (eg falling back to resupply or surrendering). A squad lead will attempt to communicate via radio, for example to call in mortars on a target. If no soldiers in a squad has this profile, the squad will disband. Otherwise acts as standard infantry.
+
+### Standard Infantry
+
+The baseline behaviour profile that most soldiers share.
+* **On hard contact**, the soldier tries to find cover within a 10m radius. If there is no cover, they then search for concealment within a 10m radius. If there is none, they go prone, throw smoke if possible, and crawl towards the nearest cover (preferred) or concealment within a 100m radius. 
+* **On soft contact**, the soldier finds the closest cover within a 100m radius before opening fire.
+* **During an assault**, the soldier moves between cover within a 50m radius. If there is no cover, they will throw smokes or go prone. They move towards the target.
+
+### Machinegunner
+
+A soldier that provides suppressive fire support instead of performing assaults.
+* **On hard contact**, the soldier dashes towards the nearest cover within a 100m radius. They go prone and suppress in the direction of contact.
+* **On soft contact**, the soldier finds concealment before laying down suppressive fire in direction of contact.
+* **During an assault**, the soldier holds back in cover and lays down suppressive fire on the target. They do not move towards the target.
+
+### Drone Pilot
+
+A soldier that specialises in drone warfare. In hard and soft contact, they take cover like Standard Infantry. If the contact is over 50m away, they attack with drones. Otherwise, they attack with rifles.
+
+During an assault, the soldier holds back in cover and provides drone support.
+
+### Medic
+
+Acts like Standard Infantry in most cases. However, if someone on the squad is hit they throw smokes and attempt to recover the wounded man. They perform basic first aid and then continue fighting.
+
+## Vehicles
+
+## Controlling Units
+
+## Enemy AI
