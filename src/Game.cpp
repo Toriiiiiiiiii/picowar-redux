@@ -90,4 +90,6 @@ void Game::Update() {
 
 void Game::Render() {
 	ui->Render();
+
+	if(Game::getState() == GameState::Battle) battleMap.Render();
 }

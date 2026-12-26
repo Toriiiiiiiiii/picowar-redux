@@ -17,6 +17,11 @@
  * generated using Generative AI Models. It is all human-made, and any
  * contributors *must* follow this. Any AI-Generated code or assets will
  * be removed from the repository.
+ *
+ * This project uses Raylib for graphics, sound and other utilities. I am
+ * not the creator of, or a contributor to, Raylib. Any and all issues
+ * regarding raylib should be reported to Raylib's Git repository at
+ * https://github.com/raysan5/raylib.
  */
 
 #include <raylib.h>

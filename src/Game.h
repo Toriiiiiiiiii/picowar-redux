@@ -1,6 +1,7 @@
 #pragma once
 
 #include "UIElement.h"
+#include "BattleMap.h"
 
 enum class GameState {
 	Menu,
@@ -28,9 +29,11 @@ class Game {
 		static GameState getState();
 		static void setState(GameState);
 
-		Game() : ui() {}
+		Game() : ui(), battleMap(BattleMap(10, 10)) {}
 
 		UIRoot *ui;
+		BattleMap battleMap;
+
 		GameState prevState;
 
 		void Init();
