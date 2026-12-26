@@ -1,5 +1,6 @@
 #pragma once
 #include "UIElement.h"
+#include "Game.h"
 
 #include <cstdio>
 
@@ -13,6 +14,7 @@ class MainMenu_Play : public UIButton {
 		}
 
 		UIClickEvent onClick(UIClickArgs) {
+			Game::setState(GameState::Battle);
 			printf("Clicked play\n");
 		}
 };

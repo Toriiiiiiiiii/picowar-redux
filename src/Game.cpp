@@ -67,18 +67,24 @@ void Game::setState(GameState s) { state = s; }
 
 
 void Game::Init() {
+	if(ui) delete ui;
+
 	switch(Game::getState()) {
 		case GameState::Menu:
 			ui = new UIMainMenu();
 			break;
 		default:
+			ui = new UIRoot();
 			break;
 	}
 
 	ui->Init();
+	prevState = Game::state;
 }
 
 void Game::Update() {
+	// Handle game states
+	if(prevState != Game::state) Init();
 	ui->Update();
 }
 

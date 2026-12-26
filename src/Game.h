@@ -31,6 +31,7 @@ class Game {
 		Game() : ui() {}
 
 		UIRoot *ui;
+		GameState prevState;
 
 		void Init();
 		void Render();
