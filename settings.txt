@@ -1,0 +1,3 @@
+fullscreen 1
+resolutionX 0
+resolutionY 0
